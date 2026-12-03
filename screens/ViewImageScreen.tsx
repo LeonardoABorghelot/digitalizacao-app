@@ -11,7 +11,7 @@ import {
 import PagerView from "react-native-pager-view";
 import { RootStackParamList } from "../navegation/types";
 import { buscarImagens, excluirImagem } from "../services/imageService";
-import styles from "./VisualizarImagemScreen.styles";
+import styles from "./ViewImageScreen.styles";
 
 type RouteProps = RouteProp<RootStackParamList, "ViewImages">;
 
@@ -25,7 +25,7 @@ type ImagemVenda = {
   imagem_base64: string;
 };
 
-const VisualizarImagensScreen = () => {
+const ViewImageScreen = () => {
   const route = useRoute<RouteProps>();
 
   const { cd_vd, nr_ecf, dt_vd } = route.params;
@@ -157,4 +157,4 @@ const VisualizarImagensScreen = () => {
   );
 };
 
-export default VisualizarImagensScreen;
+export default ViewImageScreen;

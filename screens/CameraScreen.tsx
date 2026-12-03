@@ -14,6 +14,7 @@ import {
   Alert,
   Image,
   Modal,
+  Pressable,
   ScrollView,
   Text,
   TouchableOpacity,
@@ -55,6 +56,13 @@ export default function CameraScreen() {
   const [cameraReady, setCameraReady] = useState(false);
 
   const [capturando, setCapturando] = useState(false);
+
+  const [autofocus, setAutofocus] = useState<"on" | "off">("on");
+
+  const refocar = () => {
+    setAutofocus("off");
+    setTimeout(() => setAutofocus("on"), 100);
+  };
 
   const cameraRef = useRef<CameraViewType>(null);
 
@@ -240,6 +248,7 @@ export default function CameraScreen() {
       Alert.alert("Erro", "Não foi possível capturar a imagem.");
     } finally {
       setCapturando(false);
+      refocar();
     }
   };
 
@@ -373,13 +382,15 @@ export default function CameraScreen() {
 
   return (
     <View style={styles.container}>
-      <CameraView
-        style={styles.camera}
-        facing="back"
-        ref={cameraRef}
-        autofocus="on"
-        onCameraReady={() => setCameraReady(true)}
-      />
+      <Pressable style={styles.camera} onPress={refocar}>
+        <CameraView
+          style={{ flex: 1 }}
+          facing="back"
+          ref={cameraRef}
+          autofocus={autofocus}
+          onCameraReady={() => setCameraReady(true)}
+        />
+      </Pressable>
 
       {/* Instrução da etapa atual */}
       <View

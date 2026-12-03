@@ -7,8 +7,8 @@ import CameraScreen from "./screens/CameraScreen";
 import HomeScreen from "./screens/HomeScreen";
 import LoginScreen from "./screens/LoginScreen";
 import ReportsScreen from "./screens/ReportsScreen";
-import VendaListScreen from "./screens/VendaListScreen";
-import VisualizarImagensScreen from "./screens/VisualizarImagemScreen";
+import SalesListScreen from "./screens/SalesListScreen";
+import ViewImageScreen from "./screens/ViewImageScreen";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -38,7 +38,7 @@ export default function App() {
 
         <Stack.Screen
           name="Vendas"
-          component={VendaListScreen}
+          component={SalesListScreen}
           options={{ title: "Vendas" }}
         />
 
@@ -56,7 +56,7 @@ export default function App() {
 
         <Stack.Screen
           name="ViewImages"
-          component={VisualizarImagensScreen}
+          component={ViewImageScreen}
           options={{ title: "Imagens da Venda" }}
         />
       </Stack.Navigator>

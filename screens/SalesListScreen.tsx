@@ -12,8 +12,8 @@ import {
   View,
 } from "react-native";
 import { RootStackParamList } from "../navegation/types";
-import { buscarVendas } from "../services/vendaService";
-import styles from "./VendaListScreen.styles";
+import { buscarVendas } from "../services/salesService";
+import styles from "./SalesListScreen.styles";
 
 type Venda = {
   cd_vd: number;
@@ -219,7 +219,7 @@ const VendaListScreen = () => {
             >
               Nenhuma venda encontrada.
             </Text>
-          ) : null
+          ) : undefined
         }
       />
     </View>
